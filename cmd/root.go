@@ -22,10 +22,14 @@ var (
 	githubToken    string
 	configFilePath string
 
-	supportedLanguages = []string{"ruby", "go"}
+	supportedLanguages = []string{"ruby", "go", "javascript", "js", "typescript", "ts"}
 	languageConfigMap  = map[string]string{
-		"ruby": "Gemfile",
-		"go":   "go.mod",
+		"ruby":       "Gemfile",
+		"go":         "go.mod",
+		"javascript": "package.json",
+		"js":         "package.json",
+		"typescript": "package.json",
+		"ts":         "package.json",
 	}
 	supportedOutputFormats = map[string]bool{
 		"csv":      true,
@@ -71,9 +75,9 @@ var defaultDeps = Deps{
 var rootCmd = &cobra.Command{
 	Use:     "stay_or_go",
 	Version: "0.1.2",
-	Short:   "Analyze and score your Go and Ruby dependencies for popularity and maintenance",
-	Long: `stay_or_go scans your Go (go.mod) and Ruby (Gemfile) dependency files to evaluate each library's popularity and maintenance status.
-It generates scores to help you decide whether to keep (‘Stay’) or replace (‘Go’) your dependencies.
+	Short:   "Analyze and score your Go, Ruby, and JavaScript/TypeScript dependencies for popularity and maintenance",
+	Long: `stay_or_go scans your Go (go.mod), Ruby (Gemfile), and JavaScript/TypeScript (package.json) dependency files to evaluate each library's popularity and maintenance status.
+It generates scores to help you decide whether to keep ('Stay') or replace ('Go') your dependencies.
 Output the results in Markdown, CSV, or TSV formats.`,
 	Run: func(_ *cobra.Command, args []string) {
 		if len(args) == 0 {

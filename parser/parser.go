@@ -77,6 +77,8 @@ func SelectParser(language string) (Parser, error) {
 		return RubyParser{}, nil
 	case "go":
 		return GoParser{}, nil
+	case "javascript", "js", "typescript", "ts":
+		return JSParser{}, nil
 	default:
 		return nil, fmt.Errorf("%w: %s", ErrUnsupportedLanguage, language)
 	}
